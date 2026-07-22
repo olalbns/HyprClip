@@ -1,0 +1,14 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="hyprclip"
+version="0.1.0"
+description="GTK clipboard history manager for Hyprland"
+requires-python=">=3.10"
+[project.scripts]
+hyprclip="hyprclip.app:main"
+[tool.setuptools]
+packages=["hyprclip"]
+[tool.setuptools.data-files]
+"share/applications"=["data/io.github.olalbns.hyprclip.desktop"]
