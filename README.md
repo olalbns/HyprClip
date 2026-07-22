@@ -1,27 +1,45 @@
 # HyprClip
 
-HyprClip is a GTK4 clipboard history manager for Wayland and Hyprland, powered
-by `cliphist`. It provides text/image history, search, copy, deletion, and
-persisted favorites.
+Gestionnaire GTK4 d’historique du presse-papiers pour Wayland et Hyprland,
+basé sur `cliphist`.
 
-## Arch Linux dependencies
+## Fonctions
+
+- Historique de texte et d’images ;
+- recherche ;
+- copie et suppression d’éléments ;
+- favoris persistants ;
+- effacement complet de l’historique ;
+- limite de confidentialité configurée à 100 entrées ;
+- services systemd utilisateur pour surveiller automatiquement le presse-papiers.
+
+## Installation sur Arch Linux
 
 ```bash
-sudo pacman -S python python-gobject gtk4 cliphist wl-clipboard
+yay -S hyprclip-git
 ```
 
-## Run from source
+Les dépendances `cliphist` et `wl-clipboard` sont installées automatiquement.
+
+## Utilisation
+
+Lancez l’application :
 
 ```bash
-cd hyprclip
-PYTHONPATH=. python -m hyprclip.app
+hyprclip
 ```
 
-Click **Install clipboard watchers** once. HyprClip creates and enables two
-systemd user services for text and image clipboard captures. It also configures
-cliphist with a privacy-focused maximum of 100 stored items.
+Au premier lancement, cliquez sur :
 
-## Hyprland shortcut
+```text
+Install clipboard watchers
+```
+
+Cela active la surveillance automatique des copies de texte et d’images. Vous
+pouvez ensuite copier normalement dans n’importe quelle application et ouvrir
+HyprClip pour rechercher, copier ou mettre un élément en favori.
+
+Raccourci Hyprland conseillé :
 
 ```ini
 bind = SUPER, V, exec, hyprclip
